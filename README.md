@@ -1,4 +1,6 @@
-# MedNet-Sentinel-Splunk
+# MedNet Sentinel — Healthcare SIEM Detection Lab
+
+[Portfolio index](https://github.com/IAM-ZeroTrustRon/GRC-IAM-Portfolio) · **Repository role:** Synthetic healthcare detection lab.
 
 A simulated hospital security monitoring project demonstrating SOC detection of a multi-stage insider/device compromise using **Splunk Search Processing Language (SPL)**.
 
@@ -7,7 +9,7 @@ A simulated hospital security monitoring project demonstrating SOC detection of 
 This project simulates a realistic healthcare network and generates mock security logs (network firewall, IAM authentication, and EHR access) to demonstrate how Splunk can be used to detect and correlate a **three-stage security attack chain** against a hospital:
 
 1. **Rogue IoT Device Beacon** — A rogue medical device on the hospital network beacons out to an external command-and-control IP.
-2. **Compromised Nurse Credentials** — A nurse's account logs in from an anomalous overseas location with MFA bypassed (Zero-Trust violation).
+2. **Compromised Nurse Credentials** — A nurse's account logs in from an anomalous overseas location with a scripted MFA-bypass flag.
 3. **EHR Data Exfiltration** — The compromised account performs a massive bulk export of electronic health records.
 
 ## Folder Structure
@@ -65,13 +67,13 @@ index="hospital_net" action="ALERT_EXTERNAL_BEACON" | table _time, src_ip, mac_a
 ```spl
 index="hospital_iam" status="success" mfa_status="BYPASSED" | table _time, user_id, user_role, src_ip, geo_location
 ```
-📌 **What it detects:** The nurse account `nurse_jdoe_2` logging in successfully from an unknown overseas location (`203.0.113.42`) with MFA bypassed — a classic Zero-Trust / Impossible Travel anomaly.
+📌 **What it detects:** The nurse account `nurse_jdoe_2` logging in successfully from an unknown overseas location (`203.0.113.42`) with a scripted MFA-bypass flag. A single geographic observation does not independently establish impossible travel.
 
 ### Stage 3 — EHR Data Exfiltration
 ```spl
 index="hospital_ehr" action="BULK_EXPORT" | stats sum(records_viewed_count) as total_records_stolen by user_id
 ```
-📌 **What it detects:** The same compromised account `nurse_jdoe_2` rapidly viewing a massive number of patient records. The summed output shows **450 records stolen** — a critical data breach magnitude.
+📌 **What it detects:** The same compromised account `nurse_jdoe_2` rapidly viewing a massive number of patient records. The summed output represents **450 synthetic record-access counts** in the scripted scenario. It does not establish a real breach or prove that records were actually exfiltrated.
 
 ## Lab / Simulated Environment
 
