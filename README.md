@@ -75,6 +75,16 @@ index="hospital_ehr" action="BULK_EXPORT" | stats sum(records_viewed_count) as t
 ```
 📌 **What it detects:** The same compromised account `nurse_jdoe_2` rapidly viewing a massive number of patient records. The summed output represents **450 synthetic record-access counts** in the scripted scenario. It does not establish a real breach or prove that records were actually exfiltrated.
 
+## MITRE ATT&CK Mapping (synthetic data)
+
+> **Synthetic/simulated data only:** this mapping describes the scripted training-lab scenario below. It is not production incident evidence and no real patient data is used.
+
+| Detection (synthetic) | Tactic | Technique |
+|---|---|---|
+| Rogue IoT device beacon to an external command-and-control IP | Command and Control (TA0011) | Application Layer Protocol (T1071) |
+| Successful login with scripted MFA-bypass flag from an overseas address | Initial Access (TA0001) | Valid Accounts (T1078) |
+| Bulk EHR export by the compromised account (450 synthetic record-access counts) | Collection (TA0009) / Exfiltration (TA0010) | Data from Information Repositories (T1213) |
+
 ## Lab / Simulated Environment
 
 This repo contains mock data only. It is intended for:
